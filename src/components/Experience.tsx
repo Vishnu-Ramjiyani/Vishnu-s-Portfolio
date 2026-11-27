@@ -4,9 +4,9 @@ import { Briefcase, Calendar } from 'lucide-react';
 
 const experiences = [
     {
-        role: 'Full Stack Developer Intern',
+        role: 'Full Stack Developer',
         company: 'Neeyum Solutions LLP',
-        period: 'Jan 2025 – Jun 2025',
+        period: 'Jan 2025 – Present',
         description: 'Developed and maintained web applications using React.js and Spring Boot. Built responsive, user-friendly interfaces with React.js and Material UI. Managed PostgreSQL databases with DBeaver, integrated REST APIs, and utilized Swagger UI for documentation and testing.',
     },
     {
