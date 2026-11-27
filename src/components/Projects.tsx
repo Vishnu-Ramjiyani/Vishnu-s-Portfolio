@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+// WIP: Uncomment when Live/Code buttons are ready
+// import { ExternalLink, Github } from 'lucide-react';
 
 const projects = [
     {
