@@ -68,7 +68,7 @@ const About: React.FC = () => {
                                 </div>
                                 <div className="min-w-0">
                                     <h4 className="text-sm text-brand-accent/80 font-medium">Experience</h4>
-                                    <p className="font-bold text-brand-accent font-serif">Intern & M.Sc IT</p>
+                                    <p className="font-bold text-brand-accent font-serif">Full Stack Developer</p>
                                 </div>
                             </div>
 

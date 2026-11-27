@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
                             <a href="tel:+919146812533" className="p-3 bg-brand-accent/5 rounded-full hover:bg-brand-primary hover:text-white transition-all hover:shadow-glow hover:-translate-y-1" aria-label="Phone">
                                 <Phone size={24} />
                             </a>
-                            <a href="mailto:vishnuramjiyani09@gmail.com" className="p-3 bg-brand-accent/5 rounded-full hover:bg-brand-primary hover:text-white transition-all hover:shadow-glow hover:-translate-y-1" aria-label="Email">
+                            <a href="mailto:work.vishnuramjiyani@gmail.com" className="p-3 bg-brand-accent/5 rounded-full hover:bg-brand-primary hover:text-white transition-all hover:shadow-glow hover:-translate-y-1" aria-label="Email">
                                 <Mail size={24} />
                             </a>
                         </div>

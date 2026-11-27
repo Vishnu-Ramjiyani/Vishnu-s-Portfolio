@@ -99,6 +99,7 @@ const Projects: React.FC = () => {
                                         ))}
                                     </div>
 
+                                    {/* WIP: Live and Code buttons - uncomment when ready
                                     <div className="flex gap-4">
                                         <a href={project.liveLink} className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-brand-primary text-white font-bold rounded-xl hover:bg-brand-secondary hover:text-white transition-all shadow-glow hover:-translate-y-1">
                                             <ExternalLink size={18} /> Live
@@ -107,6 +108,7 @@ const Projects: React.FC = () => {
                                             <Github size={18} /> Code
                                         </a>
                                     </div>
+                                    */}
                                 </div>
                             </motion.div>
                         ))}
