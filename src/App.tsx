@@ -13,6 +13,8 @@ import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Marquee from './components/Marquee';
 import CursorFollower from './components/CursorFollower';
+import BackToTop from './components/BackToTop';
+import { Heart } from 'lucide-react';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -48,9 +50,15 @@ function App() {
           <Certifications />
           <Contact />
         </main>
-        <footer className="py-8 text-center text-gray-500 text-sm border-t border-brand-accent/15 dark:border-brand-accent/5 bg-brand-bg transition-colors duration-300">
-          <p>© {new Date().getFullYear()} Vishnu Ramjiyani. All rights reserved.</p>
-          <p className="mt-2">Built with React, Tailwind CSS & Framer Motion</p>
+        <BackToTop />
+
+        <footer className="py-8 border-t border-brand-accent/15 dark:border-brand-accent/5 bg-brand-bg transition-colors duration-300">
+          <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-brand-accent/60">
+            <p>© {new Date().getFullYear()} Vishnu Ramjiyani. All rights reserved.</p>
+            <p className="flex items-center gap-1">
+              Designed & Built with <Heart size={14} className="text-brand-primary fill-brand-primary" /> by Vishnu Ramjiyani
+            </p>
+          </div>
         </footer>
       </motion.div>
     </ThemeProvider>

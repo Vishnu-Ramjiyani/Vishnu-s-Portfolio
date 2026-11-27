@@ -110,6 +110,9 @@ const Projects: React.FC = () => {
                                         </a>
                                     </div>
                                     */}
+                                    <div className="flex items-center justify-center gap-2 px-4 py-3 border border-dashed border-brand-accent/20 text-brand-accent/40 rounded-xl text-sm font-medium">
+                                        🚧 Links coming soon
+                                    </div>
                                 </div>
                             </motion.div>
                         ))}

@@ -10,6 +10,7 @@ const ParticleBackground: React.FC = () => {
         if (!ctx) return;
 
         let animationFrameId: number;
+        let isVisible = true;
         let width = canvas.width = canvas.offsetWidth;
         let height = canvas.height = canvas.offsetHeight;
 
@@ -82,6 +83,11 @@ const ParticleBackground: React.FC = () => {
         }
 
         const render = () => {
+            if (!isVisible) {
+                animationFrameId = requestAnimationFrame(render);
+                return;
+            }
+
             ctx.clearRect(0, 0, width, height);
 
             // Draw links between close particles
@@ -109,6 +115,15 @@ const ParticleBackground: React.FC = () => {
             animationFrameId = requestAnimationFrame(render);
         };
 
+        // Pause animation when off-screen
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                isVisible = entry.isIntersecting;
+            },
+            { threshold: 0 }
+        );
+        observer.observe(canvas);
+
         const handleMouseMove = (e: MouseEvent) => {
             const rect = canvas.getBoundingClientRect();
             mouse.x = e.clientX - rect.left;
@@ -135,6 +150,7 @@ const ParticleBackground: React.FC = () => {
         render();
 
         return () => {
+            observer.disconnect();
             window.removeEventListener('resize', handleResize);
             if (parent) {
                 parent.removeEventListener('mousemove', handleMouseMove);

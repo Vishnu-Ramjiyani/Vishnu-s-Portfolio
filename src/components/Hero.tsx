@@ -1,8 +1,23 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import ParticleBackground from './ParticleBackground';
 
+const roles = [
+    'Full Stack Developer',
+    'React Developer',
+    'Java Backend Developer'
+];
+
 const Hero: React.FC = () => {
+    const [currentRole, setCurrentRole] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setCurrentRole((prev) => (prev + 1) % roles.length);
+        }, 3000);
+        return () => clearInterval(interval);
+    }, []);
+
     return (
         <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
             {/* Background Elements */}
@@ -23,8 +38,19 @@ const Hero: React.FC = () => {
                     <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight font-serif text-outline-active">
                         Vishnu <br />
                         Ramjiyani <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent text-3xl sm:text-4xl md:text-5xl lg:text-6xl block mt-2">
-                            Java Full Stack Dev
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-accent text-2xl sm:text-3xl md:text-4xl lg:text-5xl block mt-2 h-[1.3em] overflow-hidden whitespace-nowrap">
+                            <AnimatePresence mode="wait">
+                                <motion.span
+                                    key={currentRole}
+                                    initial={{ y: 40, opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    exit={{ y: -40, opacity: 0 }}
+                                    transition={{ duration: 0.5, ease: 'easeInOut' }}
+                                    className="block truncate"
+                                >
+                                    {roles[currentRole]}
+                                </motion.span>
+                            </AnimatePresence>
                         </span>
                     </h1>
                     <p className="text-brand-accent/70 text-lg md:text-xl mb-8 max-w-lg font-light leading-relaxed">

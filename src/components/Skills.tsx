@@ -2,16 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Layout, Server, Database, Settings, Code2 } from 'lucide-react';
 
-interface Skill {
-    name: string;
-    level: number;
-}
-
 interface SkillCategory {
     id: string;
     title: string;
     icon: React.ReactNode;
-    skills: Skill[];
+    skills: string[];
 }
 
 const skillCategories: SkillCategory[] = [
@@ -19,61 +14,31 @@ const skillCategories: SkillCategory[] = [
         id: 'frontend',
         title: 'Front-End',
         icon: <Layout className="w-5 h-5" />,
-        skills: [
-            { name: 'React.js', level: 90 },
-            { name: 'JavaScript (ES6+)', level: 85 },
-            { name: 'HTML5 & CSS3', level: 95 },
-            { name: 'Tailwind CSS', level: 90 },
-            { name: 'Material UI (MUI)', level: 85 },
-            { name: 'Bootstrap', level: 80 },
-            { name: 'Next.js & Vite', level: 80 },
-        ]
+        skills: ['React.js', 'JavaScript (ES6+)', 'HTML5 & CSS3', 'Tailwind CSS', 'Material UI (MUI)', 'Bootstrap', 'Next.js & Vite'],
     },
     {
         id: 'backend',
         title: 'Back-End',
         icon: <Server className="w-5 h-5" />,
-        skills: [
-            { name: 'Java', level: 85 },
-            { name: 'Spring Boot', level: 80 },
-            { name: 'REST APIs', level: 85 },
-            { name: 'Swagger / OpenAPI', level: 85 },
-        ]
+        skills: ['Java', 'Spring Boot', 'REST APIs', 'Swagger / OpenAPI'],
     },
     {
         id: 'database',
         title: 'Databases',
         icon: <Database className="w-5 h-5" />,
-        skills: [
-            { name: 'PostgreSQL', level: 80 },
-            { name: 'MySQL', level: 80 },
-            { name: 'MongoDB', level: 75 },
-            { name: 'Firebase', level: 75 },
-            { name: 'DBeaver', level: 85 },
-        ]
+        skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firebase', 'DBeaver'],
     },
     {
         id: 'tools',
         title: 'Tools',
         icon: <Settings className="w-5 h-5" />,
-        skills: [
-            { name: 'Git & GitHub', level: 85 },
-            { name: 'Postman', level: 85 },
-            { name: 'Swagger UI', level: 85 },
-            { name: 'IntelliJ & VS Code', level: 90 },
-            { name: 'Eclipse IDE', level: 80 },
-        ]
+        skills: ['Git & GitHub', 'Postman', 'Swagger UI', 'IntelliJ & VS Code', 'Eclipse IDE'],
     },
     {
         id: 'languages',
         title: 'Languages',
         icon: <Code2 className="w-5 h-5" />,
-        skills: [
-            { name: 'Java', level: 85 },
-            { name: 'JavaScript', level: 85 },
-            { name: 'Python', level: 75 },
-            { name: 'PHP', level: 70 },
-        ]
+        skills: ['Java', 'JavaScript', 'Python', 'PHP'],
     }
 ];
 
@@ -113,7 +78,7 @@ const Skills: React.FC = () => {
                 </div>
 
                 {/* Skills Grid */}
-                <div className="glass-panel p-8 md:p-12 rounded-[2rem] shadow-xl min-h-[380px]">
+                <div className="glass-panel p-8 md:p-12 rounded-[2rem] shadow-xl min-h-[280px]">
                     <AnimatePresence mode="wait">
                         <motion.div
                             key={activeTab}
@@ -121,23 +86,19 @@ const Skills: React.FC = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ duration: 0.3 }}
-                            className="grid grid-cols-1 md:grid-cols-2 gap-8"
+                            className="flex flex-wrap gap-4 justify-center"
                         >
                             {activeCategory.skills.map((skill, index) => (
-                                <div key={skill.name} className="relative">
-                                    <div className="flex justify-between items-center mb-2 font-medium">
-                                        <span className="text-brand-accent text-lg font-serif">{skill.name}</span>
-                                        <span className="text-brand-primary font-mono">{skill.level}%</span>
-                                    </div>
-                                    <div className="w-full bg-brand-accent/5 rounded-full h-3 overflow-hidden relative border border-brand-accent/20 dark:border-brand-accent/10">
-                                        <motion.div
-                                            initial={{ width: 0 }}
-                                            animate={{ width: `${skill.level}%` }}
-                                            transition={{ duration: 0.8, delay: index * 0.05 }}
-                                            className="bg-brand-primary h-full rounded-full shadow-glow"
-                                        ></motion.div>
-                                    </div>
-                                </div>
+                                <motion.div
+                                    key={skill}
+                                    initial={{ opacity: 0, scale: 0.8 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ duration: 0.3, delay: index * 0.06 }}
+                                    whileHover={{ scale: 1.08, y: -4 }}
+                                    className="px-6 py-3 bg-brand-accent/5 hover:bg-brand-primary/15 border border-brand-accent/15 dark:border-brand-accent/10 hover:border-brand-primary/40 rounded-2xl text-brand-accent font-serif font-bold text-lg transition-colors duration-300 cursor-default shadow-sm hover:shadow-glow"
+                                >
+                                    {skill}
+                                </motion.div>
                             ))}
                         </motion.div>
                     </AnimatePresence>
